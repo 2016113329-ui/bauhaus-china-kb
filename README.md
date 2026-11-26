@@ -36,16 +36,20 @@ bauhaus-china-kb/
 ├── scripts/
 │   ├── validate_and_stats.py   数据校验与统计
 │   ├── build_viz.py            生成交互式图谱 HTML
-│   └── draw_graph.py           生成 3 张高清图谱 PNG
+│   ├── draw_graph.py           生成高清图谱 PNG
+│   └── export_svg.py           导出矢量图谱 SVG
 ├── viz/
 │   ├── index.html              交互式知识图谱（自包含，无外部依赖）
 │   └── screenshots/
-│       ├── 01_core_network.png         核心传播网络
-│       ├── 02_early_transmission.png   早期接受与制度移植
-│       └── 03_disputes_discovery.png   误读、版本与争议
+│       ├── 01_core_network.png / .svg         核心传播网络
+│       ├── 02_early_transmission.png / .svg   早期接受与制度移植
+│       └── 03_disputes_discovery.png / .svg   误读、版本与争议
 └── report/
-    └── 设计史论知识库建设报告.docx
+    ├── 设计史论知识库建设报告.docx   排版后的纸面提交件
+    └── 设计史论知识库建设报告.md      纯文本版本
 ```
+
+仓库地址：https://github.com/2016113329-ui/bauhaus-china-kb
 
 ---
 
@@ -63,14 +67,15 @@ python3 scripts/validate_and_stats.py
 
 ```bash
 python3 scripts/build_viz.py     # 交互式 HTML
-python3 scripts/draw_graph.py    # 高清 PNG
+python3 scripts/export_svg.py    # 矢量图谱 SVG（无第三方依赖）
+python3 scripts/draw_graph.py    # 高清 PNG（需 Pillow）
 ```
 
 `viz/index.html` 可直接用浏览器打开，支持：节点搜索、按实体分类过滤、查看详情与证据、拖拽平移、滚轮缩放。
 
 ### 复现依赖
 
-Python 3.x + Pillow（仅绘图脚本需要）。`build_viz.py` 无第三方依赖。
+Python 3.x。`build_viz.py` 与 `export_svg.py` 无第三方依赖；`draw_graph.py` 需要 Pillow。
 
 ---
 

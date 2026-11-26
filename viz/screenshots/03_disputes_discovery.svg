@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" width="100%" font-family="Microsoft YaHei, SimHei, sans-serif">
+<rect width="2400" height="1600" fill="#fafbfc"/>
+<text x="60" y="66" font-size="46" font-weight="bold" fill="#1c2026">图3  误读、版本与争议 · 知识发现子图</text>
+<text x="60" y="118" font-size="24" fill="#696e76">高亮学术争议节点：文远楼风格定论、陈之佛介绍说、误读与自觉误读、匿名化传播、多版本。</text>
+<line x1="60" y1="148" x2="2340" y2="148" stroke="#dce0e5" stroke-width="2"/>
+<marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f6e56"/></marker>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#185fa5"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5f5e5a"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#888780"/></marker>
+<marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#993556"/></marker>
+<marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a32d2d"/></marker>
+<marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ba7517"/></marker>
+<line x1="96.0" y1="792.0" x2="340.0" y2="799.4" stroke="#ba7517" stroke-width="2" marker-end="url(#a6)"/>
+<line x1="594.4" y1="1093.2" x2="675.9" y2="1425.8" stroke="#185fa5" stroke-width="2" marker-end="url(#a1)"/>
+<line x1="571.5" y1="1048.0" x2="379.4" y2="818.5" stroke="#ba7517" stroke-width="2" marker-end="url(#a6)"/>
+<line x1="1198.4" y1="996.9" x2="893.9" y2="1143.0" stroke="#185fa5" stroke-width="2" marker-end="url(#a1)"/>
+<line x1="1198.4" y1="996.9" x2="893.9" y2="1143.0" stroke="#0f6e56" stroke-width="2" marker-end="url(#a0)"/>
+<line x1="1237.2" y1="964.7" x2="1540.1" y2="550.6" stroke="#ba7517" stroke-width="2" marker-end="url(#a6)"/>
+<line x1="1653.4" y1="264.4" x2="1562.6" y2="508.7" stroke="#ba7517" stroke-width="2" marker-end="url(#a6)"/>
+<line x1="1636.5" y1="240.0" x2="1325.7" y2="240.0" stroke="#5f5e5a" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="1685.4" y1="252.3" x2="1875.5" y2="354.7" stroke="#a32d2d" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="387.6" y1="1144.7" x2="848.3" y2="1153.0" stroke="#185fa5" stroke-width="2" marker-end="url(#a1)"/>
+<line x1="2131.0" y1="594.8" x2="1953.5" y2="795.0" stroke="#993556" stroke-width="2" marker-end="url(#a4)"/>
+<line x1="2167.6" y1="592.7" x2="2312.1" y2="722.3" stroke="#ba7517" stroke-width="2" marker-end="url(#a6)"/>
+<line x1="2143.9" y1="549.8" x2="2095.1" y2="263.7" stroke="#993556" stroke-width="2" marker-end="url(#a4)"/>
+<line x1="1207.8" y1="813.8" x2="1558.3" y2="817.0" stroke="#993556" stroke-width="2" marker-end="url(#a4)"/>
+<line x1="1158.5" y1="802.0" x2="838.7" y2="642.5" stroke="#993556" stroke-width="2" marker-end="url(#a4)"/>
+<line x1="1202.0" y1="830.0" x2="1671.7" y2="1212.0" stroke="#5f5e5a" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="1254.7" y1="1396.3" x2="1601.0" y2="1446.6" stroke="#a32d2d" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="886.2" y1="240.0" x2="1277.7" y2="240.0" stroke="#5f5e5a" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="1325.0" y1="684.0" x2="1413.9" y2="1124.2" stroke="#ba7517" stroke-width="2" marker-end="url(#a6)"/>
+<line x1="1410.2" y1="1424.0" x2="1417.9" y2="1171.7" stroke="#ba7517" stroke-width="2" marker-end="url(#a6)"/>
+<line x1="513.3" y1="1449.9" x2="657.6" y2="1449.2" stroke="#5f5e5a" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="858.2" y1="1175.3" x2="694.6" y2="1429.0" stroke="#0f6e56" stroke-width="2" marker-end="url(#a0)"/>
+<line x1="1911.6" y1="813.3" x2="1606.3" y2="817.0" stroke="#a32d2d" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="315.8" y1="1449.9" x2="657.6" y2="1449.2" stroke="#a32d2d" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="1004.3" y1="240.0" x2="644.7" y2="240.0" stroke="#5f5e5a" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="969.3" y1="1425.5" x2="880.3" y2="1176.0" stroke="#185fa5" stroke-width="2" marker-end="url(#a1)"/>
+<line x1="1417.8" y1="1173.7" x2="1410.1" y2="1426.0" stroke="#888780" stroke-width="2" marker-end="url(#a3)"/>
+<line x1="1873.7" y1="353.8" x2="1683.6" y2="251.4" stroke="#a32d2d" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="2304.0" y1="240.0" x2="2115.1" y2="240.0" stroke="#a32d2d" stroke-width="2" marker-end="url(#a5)"/>
+<line x1="1864.4" y1="1026.6" x2="1929.8" y2="835.6" stroke="#993556" stroke-width="2" marker-end="url(#a4)"/>
+<circle cx="70.0" cy="791.2" r="16.3" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="26.0" y="813.5" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="70.0" y="838.5" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">庞薰琹</text>
+<circle cx="588.2" cy="1068.0" r="17.6" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="556.2" y="1091.6" width="64.0" height="34" rx="6" fill="#fff"/>
+<text x="588.2" y="1116.6" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">郑可</text>
+<circle cx="1662.5" cy="240.0" r="20.2" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="1618.5" y="266.2" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="1662.5" y="291.2" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">王受之</text>
+<circle cx="361.6" cy="1144.2" r="16.3" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="317.6" y="1166.5" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="361.6" y="1191.5" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">尹定邦</text>
+<circle cx="1221.8" cy="985.7" r="18.9" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="1177.8" y="1010.6" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="1221.8" y="1035.6" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">王无邪</text>
+<circle cx="2148.3" cy="575.4" r="18.9" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="2116.3" y="600.3" width="64.0" height="34" rx="6" fill="#fff"/>
+<text x="2148.3" y="625.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">杭间</text>
+<circle cx="1181.8" cy="813.6" r="18.9" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="1137.8" y="838.5" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="1181.8" y="863.5" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">张春艳</text>
+<circle cx="2319.3" cy="1154.8" r="15.0" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="2275.3" y="1175.8" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="2319.3" y="1200.8" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">靳埭强</text>
+<circle cx="1228.9" cy="1392.6" r="16.3" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="1184.9" y="1414.9" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="1228.9" y="1439.9" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">陈之佛</text>
+<circle cx="860.2" cy="240.0" r="16.3" fill="#185fa5" stroke="#fff" stroke-width="3"/>
+<rect x="816.2" y="262.3" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="860.2" y="287.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">关肇邺</text>
+<circle cx="681.6" cy="1449.1" r="20.2" fill="#0f6e56" stroke="#fff" stroke-width="3"/>
+<rect x="637.6" y="1475.3" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="681.6" y="1500.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">包豪斯</text>
+<circle cx="364.0" cy="800.1" r="17.6" fill="#0f6e56" stroke="#fff" stroke-width="3"/>
+<rect x="260.0" y="823.7" width="208.0" height="34" rx="6" fill="#fff"/>
+<text x="364.0" y="848.7" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">中央工艺美术学院</text>
+<circle cx="1554.2" cy="531.2" r="17.6" fill="#0f6e56" stroke="#fff" stroke-width="3"/>
+<rect x="1474.2" y="554.8" width="160.0" height="34" rx="6" fill="#fff"/>
+<text x="1554.2" y="579.8" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">广州美术学院</text>
+<circle cx="487.3" cy="1450.0" r="16.3" fill="#0f6e56" stroke="#fff" stroke-width="3"/>
+<rect x="371.3" y="1472.3" width="232.0" height="34" rx="6" fill="#fff"/>
+<text x="487.3" y="1497.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">中国国际设计博物馆</text>
+<circle cx="1319.8" cy="658.5" r="16.3" fill="#0f6e56" stroke="#fff" stroke-width="3"/>
+<rect x="1215.8" y="680.8" width="208.0" height="34" rx="6" fill="#fff"/>
+<text x="1319.8" y="705.8" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">清华大学美术学院</text>
+<circle cx="1409.4" cy="1450.0" r="17.6" fill="#0f6e56" stroke="#fff" stroke-width="3"/>
+<rect x="1245.4" y="1473.6" width="328.0" height="34" rx="6" fill="#fff"/>
+<text x="1409.4" y="1498.6" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">汕头大学长江艺术与设计学院</text>
+<circle cx="872.3" cy="1153.4" r="21.5" fill="#993556" stroke="#fff" stroke-width="3"/>
+<rect x="816.3" y="1180.9" width="112.0" height="34" rx="6" fill="#fff"/>
+<text x="872.3" y="1205.9" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">三大构成</text>
+<circle cx="1937.6" cy="812.9" r="18.9" fill="#993556" stroke="#fff" stroke-width="3"/>
+<rect x="1845.6" y="837.8" width="184.0" height="34" rx="6" fill="#fff"/>
+<text x="1937.6" y="862.8" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">误读与自觉误读</text>
+<circle cx="1582.3" cy="817.3" r="17.6" fill="#993556" stroke="#fff" stroke-width="3"/>
+<rect x="1514.3" y="840.9" width="136.0" height="34" rx="6" fill="#fff"/>
+<text x="1582.3" y="865.9" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">匿名化传播</text>
+<circle cx="817.2" cy="631.8" r="16.3" fill="#993556" stroke="#fff" stroke-width="3"/>
+<rect x="773.2" y="654.1" width="88.0" height="34" rx="6" fill="#fff"/>
+<text x="817.2" y="679.1" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">多版本</text>
+<circle cx="1896.6" cy="366.1" r="17.6" fill="#993556" stroke="#fff" stroke-width="3"/>
+<rect x="1828.6" y="389.7" width="136.0" height="34" rx="6" fill="#fff"/>
+<text x="1896.6" y="414.7" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">扬弃包豪斯</text>
+<circle cx="289.8" cy="1450.0" r="16.3" fill="#993556" stroke="#fff" stroke-width="3"/>
+<rect x="173.8" y="1472.3" width="232.0" height="34" rx="6" fill="#fff"/>
+<text x="289.8" y="1497.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">包豪斯与乌尔姆之争</text>
+<circle cx="2091.1" cy="240.0" r="17.6" fill="#993556" stroke="#fff" stroke-width="3"/>
+<rect x="1939.1" y="263.6" width="304.0" height="34" rx="6" fill="#fff"/>
+<text x="2091.1" y="288.6" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">文远楼&#x27;包豪斯风格&#x27;争议</text>
+<circle cx="1624.7" cy="1450.0" r="16.3" fill="#993556" stroke="#fff" stroke-width="3"/>
+<rect x="1484.7" y="1472.3" width="280.0" height="34" rx="6" fill="#fff"/>
+<text x="1624.7" y="1497.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">陈之佛介绍包豪斯说存疑</text>
+<circle cx="620.7" cy="240.0" r="16.3" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<rect x="420.7" y="262.3" width="400.0" height="34" rx="6" fill="#fff"/>
+<text x="620.7" y="287.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">《美术教育问题研究：&#x27;包豪斯&#x27;》</text>
+<circle cx="2330.0" cy="240.0" r="16.3" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<rect x="2142.0" y="262.3" width="376.0" height="34" rx="6" fill="#fff"/>
+<text x="2330.0" y="287.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">《重读文远楼的&#x27;包豪斯风格&#x27;》</text>
+<circle cx="1855.9" cy="1051.2" r="16.3" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<rect x="1619.9" y="1073.5" width="472.0" height="34" rx="6" fill="#fff"/>
+<text x="1855.9" y="1098.5" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">《中国设计与包豪斯——误读与自觉误读》</text>
+<circle cx="1301.7" cy="240.0" r="17.6" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<rect x="1197.7" y="263.6" width="208.0" height="34" rx="6" fill="#fff"/>
+<text x="1301.7" y="288.6" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">《包豪斯在中国》</text>
+<circle cx="1690.3" cy="1227.2" r="16.3" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<rect x="1394.3" y="1249.5" width="592.0" height="34" rx="6" fill="#fff"/>
+<text x="1690.3" y="1274.5" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">《「匿名」与「版本」：包豪斯在中国的传播与转译》</text>
+<circle cx="70.0" cy="1450.0" r="15.0" fill="#ba7517" stroke="#fff" stroke-width="3"/>
+<rect x="-166.0" y="1471.0" width="472.0" height="34" rx="6" fill="#fff"/>
+<text x="70.0" y="1496.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">《包豪斯道路：历史、遗泽、世界与中国》</text>
+<circle cx="1030.3" cy="240.0" r="16.3" fill="#534ab7" stroke="#fff" stroke-width="3"/>
+<rect x="878.3" y="262.3" width="304.0" height="34" rx="6" fill="#fff"/>
+<text x="1030.3" y="287.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">1981年柴常珮文章发表</text>
+<circle cx="978.1" cy="1450.0" r="16.3" fill="#534ab7" stroke="#fff" stroke-width="3"/>
+<rect x="802.1" y="1472.3" width="352.0" height="34" rx="6" fill="#fff"/>
+<text x="978.1" y="1497.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">1979年王无邪广州美院讲座</text>
+<circle cx="70.0" cy="352.2" r="15.0" fill="#534ab7" stroke="#fff" stroke-width="3"/>
+<rect x="-166.0" y="373.2" width="472.0" height="34" rx="6" fill="#fff"/>
+<text x="70.0" y="398.2" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">1989年广州美术学院德国包豪斯巡回展</text>
+<circle cx="2330.0" cy="738.3" r="16.3" fill="#534ab7" stroke="#fff" stroke-width="3"/>
+<rect x="2094.0" y="760.6" width="472.0" height="34" rx="6" fill="#fff"/>
+<text x="2330.0" y="785.6" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">2009年清华美院&#x27;包豪斯道路&#x27;文献展</text>
+<circle cx="1418.6" cy="1147.7" r="18.9" fill="#534ab7" stroke="#fff" stroke-width="3"/>
+<rect x="1266.6" y="1172.6" width="304.0" height="34" rx="6" fill="#fff"/>
+<text x="1418.6" y="1197.6" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">2010年汕头国际研讨会</text>
+<circle cx="257.0" cy="240.0" r="15.0" fill="#534ab7" stroke="#fff" stroke-width="3"/>
+<rect x="21.0" y="261.0" width="472.0" height="34" rx="6" fill="#fff"/>
+<text x="257.0" y="286.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">2010年杭州购藏7010件包豪斯藏品</text>
+<circle cx="2330.0" cy="1450.0" r="15.0" fill="#534ab7" stroke="#fff" stroke-width="3"/>
+<rect x="2130.0" y="1471.0" width="400.0" height="34" rx="6" fill="#fff"/>
+<text x="2330.0" y="1496.0" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">2018年中国国际设计博物馆开馆</text>
+<text x="60" y="1474" font-size="18" fill="#5a5f64">实体分类：</text>
+<circle cx="165" cy="1502" r="7" fill="#185fa5"/>
+<text x="185" y="1498" font-size="18" fill="#464a50">人物</text>
+<circle cx="255" cy="1502" r="7" fill="#0f6e56"/>
+<text x="275" y="1498" font-size="18" fill="#464a50">机构</text>
+<circle cx="345" cy="1502" r="7" fill="#ba7517"/>
+<text x="365" y="1498" font-size="18" fill="#464a50">作品/出版物</text>
+<circle cx="515" cy="1502" r="7" fill="#993556"/>
+<text x="535" y="1498" font-size="18" fill="#464a50">概念/议题</text>
+<circle cx="665" cy="1502" r="7" fill="#534ab7"/>
+<text x="685" y="1498" font-size="18" fill="#464a50">事件</text>
+<circle cx="755" cy="1502" r="7" fill="#5f5e5a"/>
+<text x="775" y="1498" font-size="18" fill="#464a50">地点</text>
+<text x="60" y="1528" font-size="18" fill="#787c82">连线颜色＝关系类型（师承/影响·提出/阐释·著录/引证·演变/转化·批评/回应·组织/任职·时空关联）</text>
+</svg>
