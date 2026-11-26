@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>包豪斯在华接受史 · 知识图谱</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f7f8fa; color:#222; }
+  header { padding:18px 26px; background:#fff; border-bottom:1px solid #e5e7eb; }
+  h1 { margin:0 0 6px; font-size:20px; font-weight:600; }
+  .sub { color:#666; font-size:13px; }
+  .stats { display:flex; gap:22px; margin-top:12px; font-size:13px; color:#444; }
+  .stats b { font-size:17px; color:#185FA5; margin-right:4px; }
+  .wrap { display:flex; height:calc(100vh - 118px); }
+  #canvas { flex:1; position:relative; overflow:hidden; }
+  svg { width:100%; height:100%; }
+  .side { width:340px; background:#fff; border-left:1px solid #e5e7eb; padding:18px; overflow-y:auto; }
+  .side h2 { font-size:15px; margin:0 0 12px; }
+  .side h3 { font-size:13px; margin:18px 0 8px; color:#555; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 14px; font-size:12px; }
+  .legend span { display:flex; align-items:center; gap:6px; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .ctrl { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+  button { font-size:12px; padding:6px 12px; border:1px solid #d1d5db; background:#fff; border-radius:6px; cursor:pointer; }
+  button:hover { background:#eef4fb; }
+  button.active { background:#185FA5; color:#fff; border-color:#185FA5; }
+  input[type=text] { flex:1; min-width:140px; padding:6px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:12px; }
+  #info { font-size:13px; line-height:1.7; }
+  #info .name { font-size:16px; font-weight:600; margin-bottom:6px; }
+  #info .tag { display:inline-block; font-size:11px; padding:2px 7px; border-radius:4px; background:#eef4fb; color:#185FA5; margin-bottom:8px; }
+  #info .row { margin:5px 0; padding-left:10px; border-left:2px solid #e5e7eb; }
+  .node { cursor:pointer; }
+  .node:hover circle { stroke-width:3; }
+  .link { stroke-opacity:.55; }
+  text { pointer-events:none; user-select:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>包豪斯在华接受史 · 专题知识图谱</h1>
+  <div class="sub">节点＝实体，连线＝可核验的知识元（关系）。点击节点查看著录信息与关联证据。</div>
+  <div class="stats">
+    <span><b>28</b>文献</span>
+    <span><b>71</b>实体</span>
+    <span><b>93</b>知识元</span>
+    <span><b>71</b>实体已连通</span>
+  </div>
+</header>
+<div class="wrap">
+  <div id="canvas"><svg id="svg"></svg></div>
+  <div class="side">
+    <h2>视图控制</h2>
+    <div class="ctrl">
+      <input type="text" id="search" placeholder="搜索人物 / 机构 / 概念…">
+      <button id="reset">重置视图</button>
+    </div>
+    <div class="ctrl" id="catBtns"></div>
+    <h3>实体分类</h3>
+    <div class="legend" id="catLegend"></div>
+    <h3>关系类型</h3>
+    <div class="legend" id="relLegend"></div>
+    <h3>详情</h3>
+    <div id="info">点击任一节点查看著录信息、关联的知识元与证据来源。</div>
+  </div>
+</div>
+<script>
+const DATA = {"nodes": [{"id": "PER01", "name": "庞薰琹", "cat": "人物", "desc": "1906—1985。1925年赴法，1929年参观德绍包豪斯校舍；1932年与倪贻德等创办决澜社；1956年参与筹建中央工艺美术学院并任第一副院长；1957年被划右派，1979年恢复名誉。主张'中国学术现代化，外国学术中国化'。", "alias": ["庞薰琴"], "sources": ["S01", "S02", "S22"], "group": 0}, {"id": "PER02", "name": "黄作燊", "cat": "人物", "desc": "1915—1975。伦敦AA建筑学院毕业，1937年入哈佛GSD，格罗皮乌斯第一位中国籍研究生。1942年创办上海圣约翰大学建筑系，引入包豪斯式教学；1952年后任同济大学建筑系负责人。名字常被误写作'黄作焱'。", "alias": [], "sources": ["S03", "S19", "S20", "S21"], "group": 1}, {"id": "PER03", "name": "理查德·鲍立克", "cat": "人物", "desc": "德绍包豪斯学生，1920年代在格罗皮乌斯事务所工作。1933年纳粹上台后以政治难民身份流亡上海，从事室内、家具、舞台设计并参与大上海都市计划；1950年代回东德。", "alias": ["Richard Paulick", "鲍立克"], "sources": ["S20", "S21"], "group": 2}, {"id": "PER04", "name": "郑可", "cat": "人物", "desc": "1906—1987。1927年赴法，先后就读格勒诺布尔市立工业美术学校、巴黎国立高等美术学院雕塑系、巴黎市立装饰美术学院。1956年转入中央工艺美术学院。1950年代末自费请人翻译《设计基础》讲授包豪斯设计理论。1957年被划右派。", "alias": [], "sources": ["S09", "S24", "S25"], "group": 3}, {"id": "PER05", "name": "李德华", "cat": "人物", "desc": "圣约翰大学建筑系学生、后任教，师从黄作燊与鲍立克。曾参与话剧《机器人》舞台设计（约1945），1950年代设计同济新村教工俱乐部。", "alias": [], "sources": ["S21"], "group": 4}, {"id": "PER06", "name": "王受之", "cat": "人物", "desc": "1980年代在广州美术学院任教，推动'三大构成'教学并辐射全国。著《包豪斯在中国》，以当事人视角记录1980年代初的争论。", "alias": [], "sources": ["S13", "S24"], "group": 5}, {"id": "PER07", "name": "尹定邦", "cat": "人物", "desc": "广州美术学院教授，被誉为率先将源自包豪斯的'三大构成'课程内容与体系引入中国，推动设计学本科专业独立建系。", "alias": [], "sources": ["S24"], "group": 0}, {"id": "PER08", "name": "王无邪", "cat": "人物", "desc": "香港艺术家。1979年应邀到广州美术学院讲座，介绍由包豪斯发起、后经日本发展形成的'色彩构成''平面构成''立体构成'。其香港教学体系源自美国。", "alias": [], "sources": ["S02", "S24"], "group": 1}, {"id": "PER09", "name": "杭间", "cat": "人物", "desc": "清华大学美术学院教授，原中央工艺美术学院院长。2010年'包豪斯道路'文献展与汕头研讨会核心组织者，提出'误读与自觉误读'分析框架。", "alias": [], "sources": ["S02", "S12", "S22", "S28"], "group": 2}, {"id": "PER10", "name": "张春艳", "cat": "人物", "desc": "中国美术学院中国国际设计博物馆馆长，设计学博士。著《'匿名'与'版本'：包豪斯在中国的传播与转译》，以'匿名化传播'与'多版本'解释包豪斯在中国的话语生成。", "alias": [], "sources": ["S04"], "group": 3}, {"id": "PER11", "name": "靳埭强", "cat": "人物", "desc": "香港设计师，2010年汕头会议与《中国现代设计与包豪斯》论文集的核心组织者之一。", "alias": [], "sources": ["S03", "S23"], "group": 4}, {"id": "PER12", "name": "格罗皮乌斯", "cat": "人物", "desc": "包豪斯创始人。1937年任哈佛大学设计研究院院长，黄作燊为其第一位中国籍研究生。其'全面建筑观'经黄作燊影响圣约翰大学建筑系教学。", "alias": ["Walter Gropius"], "sources": ["S20", "S21"], "group": 5}, {"id": "PER13", "name": "颜水龙", "cat": "人物", "desc": "1903—1997。1930年代旅法期间调查研究欧洲工艺品；1937年带回'创设美术工艺学校的方案'，明确'参考德国 Bauhaus 的系统'；1944年起任教台南高等工业学校。", "alias": [], "sources": ["S27"], "group": 0}, {"id": "PER14", "name": "陈之佛", "cat": "人物", "desc": "图案与工艺美术教育家。流行说法称其1929年在《东方杂志》介绍包豪斯，但核查原文提到的名称是'Breuhaus'（德国并无此校），故此说存疑。", "alias": [], "sources": ["S22"], "group": 1}, {"id": "PER15", "name": "柴常珮", "cat": "人物", "desc": "《美术》1981年第8期《美术教育问题研究：'包豪斯'》作者，该文据称是中国最早系统介绍包豪斯与现代设计教育的文章。", "alias": [], "sources": ["S10", "S24"], "group": 2}, {"id": "PER16", "name": "关肇邺", "cat": "人物", "desc": "清华大学建筑学院教授。据杭间回忆，其较早译介《从包豪斯到现在》，使杭间在1983年即从建筑角度接触到包豪斯。", "alias": [], "sources": ["S16", "S28"], "group": 3}, {"id": "PER17", "name": "雷圭元", "cat": "人物", "desc": "留法学习工艺美术，与庞薰琹同代。回国后带回现代设计教育思想，参与中央工艺美术学院的筹建。", "alias": [], "sources": ["S22"], "group": 4}, {"id": "PER18", "name": "倪贻德", "cat": "人物", "desc": "与庞薰琹等于1932年共同创办决澜社。", "alias": [], "sources": ["S22"], "group": 5}, {"id": "ORG01", "name": "包豪斯", "cat": "机构", "desc": "1919年创立于魏玛，1933年关闭。其教学体系与'艺术与技术的新统一'主张经多条路径传入中国。", "alias": ["Bauhaus"], "sources": ["S02", "S05"], "group": 0}, {"id": "ORG02", "name": "上海圣约翰大学建筑系", "cat": "机构", "desc": "1942年由黄作燊创办，是中国第一个从建系之初即按包豪斯—哈佛路线组织的建筑教育单位。1952年院系调整后并入同济大学。", "alias": [], "sources": ["S20", "S21"], "group": 1}, {"id": "ORG03", "name": "中央工艺美术学院", "cat": "机构", "desc": "1956年11月1日成立，庞薰琹任第一副院长。性质上更接近装饰艺术学院而非现代设计学院。建院时仿包豪斯请进手工艺人，请的是'泥人张'张景祜、'面人汤'汤子博。", "alias": [], "sources": ["S02", "S22"], "group": 2}, {"id": "ORG04", "name": "同济大学建筑系", "cat": "机构", "desc": "1952年院系调整中由圣约翰、之江、同济等校建筑系合并而成，成为现代主义血脉在同济延续的载体。", "alias": [], "sources": ["S21"], "group": 3}, {"id": "ORG05", "name": "广州美术学院", "cat": "机构", "desc": "1979年邀请王无邪等香港艺术家讲座，引入'三大构成'；1989年举办'德国包豪斯巡回展'（仅平面图文展示，无原作或文献）。王受之、尹定邦在此推动教学改革。", "alias": [], "sources": ["S13", "S24"], "group": 4}, {"id": "ORG06", "name": "中国国际设计博物馆", "cat": "机构", "desc": "位于中国美术学院象山校区，由Álvaro Siza与Carlos Castanheira设计，2014年2月奠基，2018年4月8日开馆。馆藏含365件包豪斯学院作品、2000余件包豪斯时期作品。", "alias": [], "sources": ["S25"], "group": 5}, {"id": "ORG07", "name": "中国美术学院包豪斯研究院", "cat": "机构", "desc": "2011年5月9日由杭州市授牌成立，依托购入的7010件以包豪斯为核心的西方近现代设计史系列藏品。", "alias": [], "sources": ["S26"], "group": 0}, {"id": "ORG08", "name": "汕头大学长江艺术与设计学院", "cat": "机构", "desc": "2010年9月与清华大学美术学院共同主办'纪念包豪斯创立91周年暨中国现代艺术与设计发展国际研讨会'，同期举办'90年包豪斯道路'文献展。", "alias": [], "sources": ["S23", "S03"], "group": 1}, {"id": "ORG09", "name": "清华大学美术学院", "cat": "机构", "desc": "原中央工艺美术学院。2009—2010年组织'90年包豪斯道路'文献展，是当代中国包豪斯研究的组织核心之一。", "alias": [], "sources": ["S28", "S23"], "group": 2}, {"id": "ORG10", "name": "决澜社", "cat": "机构", "desc": "1932年由庞薰琹、倪贻德等在上海创办的中国现代美术社团。", "alias": [], "sources": ["S22"], "group": 3}, {"id": "WORK01", "name": "《就是这样走过来的》", "cat": "作品/出版物", "desc": "庞薰琹回忆录，生活·读书·新知三联书店2005年版。研究包豪斯与中国关系的核心一手文献。", "alias": [], "sources": ["S01"], "group": 4}, {"id": "WORK02", "name": "《包豪斯道路：历史、遗泽、世界与中国》", "cat": "作品/出版物", "desc": "杭间、靳埭强、胡恩威主编，山东美术出版社2010年。'包豪斯在中国'研究最核心的著作。", "alias": [], "sources": ["S02"], "group": 5}, {"id": "WORK03", "name": "《「匿名」与「版本」：包豪斯在中国的传播与转译》", "cat": "作品/出版物", "desc": "张春艳著，山东美术出版社2023年。方法上最前沿的系统研究。", "alias": [], "sources": ["S04"], "group": 0}, {"id": "WORK04", "name": "《包豪斯与中国设计艺术的关系研究》", "cat": "作品/出版物", "desc": "桂宇晖著，华中师范大学出版社2009年。", "alias": [], "sources": ["S05"], "group": 1}, {"id": "WORK05", "name": "《包豪斯抽象形式观念与中国建筑教育》", "cat": "作品/出版物", "desc": "张轶伟著，中国建筑工业出版社2022年。以同济、清华两校基础课程变迁为个案。", "alias": [], "sources": ["S06"], "group": 2}, {"id": "WORK06", "name": "《美术教育问题研究：'包豪斯'》", "cat": "作品/出版物", "desc": "柴常珮，《美术》1981年第8期。据称中国最早系统介绍包豪斯与现代设计教育的文章。", "alias": [], "sources": ["S10"], "group": 3}, {"id": "WORK07", "name": "《重读文远楼的'包豪斯风格'》", "cat": "作品/出版物", "desc": "《建筑师》2007年第5期。对文远楼'包豪斯风格'定论提出质疑。", "alias": [], "sources": ["S11"], "group": 4}, {"id": "WORK08", "name": "《中国设计与包豪斯——误读与自觉误读》", "cat": "作品/出版物", "desc": "杭间，《艺术设计研究》。提出'误读'与'自觉误读'框架。", "alias": [], "sources": ["S12"], "group": 5}, {"id": "WORK09", "name": "《包豪斯在中国》", "cat": "作品/出版物", "desc": "王受之文，当事人视角的关键文本。", "alias": [], "sources": ["S13"], "group": 0}, {"id": "WORK10", "name": "《设计基础》中译稿", "cat": "作品/出版物", "desc": "郑可于1950年代末自费请人翻译，在课堂上讲授包豪斯设计理论。属'匿名化传播'的典型物证。", "alias": [], "sources": ["S25"], "group": 1}, {"id": "CON01", "name": "艺术与技术的新统一", "cat": "概念/议题", "desc": "包豪斯的主导思想，桂宇晖认为包豪斯的一切行为与观念皆基于此。", "alias": [], "sources": ["S05"], "group": 2}, {"id": "CON02", "name": "三大构成", "cat": "概念/议题", "desc": "由包豪斯发起、经日本发展形成的构成训练体系，1979年后经香港传入广州美院并辐射全国，成为中国多数美术学院的基础教学模式。", "alias": ["色彩构成、平面构成、立体构成"], "sources": ["S24", "S28"], "group": 3}, {"id": "CON03", "name": "误读与自觉误读", "cat": "概念/议题", "desc": "杭间提出的分析框架：中国对包豪斯的接受是有意的、为我所用的选择性转译，而非被动误解。", "alias": [], "sources": ["S12"], "group": 4}, {"id": "CON04", "name": "匿名化传播", "cat": "概念/议题", "desc": "张春艳提出的核心概念：包豪斯式的产品、方法先于'包豪斯'这个名称进入中国。", "alias": [], "sources": ["S04"], "group": 5}, {"id": "CON05", "name": "多版本", "cat": "概念/议题", "desc": "张春艳提出的核心概念：不同学科、东西德意识形态、地缘因素生产出不同的'包豪斯'版本。", "alias": [], "sources": ["S04"], "group": 0}, {"id": "CON06", "name": "美育救国", "cat": "概念/议题", "desc": "蔡元培提出，以装饰艺术为切入点，通过实用艺术营造美的生活。构成庞薰琹接受包豪斯'艺术改造社会'思想的前结构。", "alias": ["以美育代宗教"], "sources": ["S12"], "group": 1}, {"id": "CON07", "name": "布扎体系", "cat": "概念/议题", "desc": "美国宾夕法尼亚大学主导的建筑教育体系，1940年代为中国建筑教育界主流，被黄作燊明确批判。", "alias": ["Beaux-Arts"], "sources": ["S20", "S21"], "group": 2}, {"id": "CON08", "name": "双师制", "cat": "概念/议题", "desc": "包豪斯的教学制度。中央工艺美术学院虽仿包豪斯请进手工艺人，但所请为'泥人张''面人汤'，与包豪斯双师制并非一回事。", "alias": ["形式大师/工艺大师"], "sources": ["S22"], "group": 3}, {"id": "CON09", "name": "全面建筑观", "cat": "概念/议题", "desc": "格罗皮乌斯的主张，将建筑视为'时代的智慧、社会和技术条件的必然逻辑的产品'，设计拓展到从日常用品到城市规划的所有生活领域。", "alias": ["Total Scope of Architecture"], "sources": ["S21"], "group": 4}, {"id": "CON10", "name": "扬弃包豪斯", "cat": "概念/议题", "desc": "2003年前后国内出现的批评包豪斯导致国际主义千篇一律的论调。王受之撰文反驳，认为国际主义是美国商业环境的产物，与包豪斯无直接关系。", "alias": [], "sources": ["S13"], "group": 5}, {"id": "CON11", "name": "包豪斯与乌尔姆之争", "cat": "概念/议题", "desc": "杭间认为从设计教育实际影响看，改革开放后的中国设计院校'不如说更多模仿乌尔姆'；包豪斯更多是象征与旗帜。", "alias": [], "sources": ["S28"], "group": 0}, {"id": "EVT01", "name": "1929年庞薰琹参观德绍包豪斯校舍", "cat": "事件", "desc": "目前可查的最早的国人参观包豪斯的记载。", "alias": [], "sources": ["S01", "S22"], "group": 1}, {"id": "EVT02", "name": "1933年鲍立克流亡上海", "cat": "事件", "desc": "纳粹上台后鲍立克以政治难民身份经同学Rudolf Hamburger介绍到上海。常被误作'包豪斯传入中国之始'。", "alias": [], "sources": ["S20"], "group": 2}, {"id": "EVT03", "name": "1942年圣约翰大学建筑系创办", "cat": "事件", "desc": "黄作燊受上海圣约翰大学工学院院长杨宽麟邀请建立建筑系，时年28岁。真正把包豪斯作为教学体系引进中国的事件。", "alias": [], "sources": ["S20", "S21"], "group": 3}, {"id": "EVT04", "name": "1952年全国院系调整", "cat": "事件", "desc": "圣约翰大学建筑系并入同济大学；包豪斯路线作为独立建制被取消，现代主义形式研究此后近30年成为意识形态批判对象。", "alias": [], "sources": ["S21"], "group": 4}, {"id": "EVT05", "name": "1956年中央工艺美术学院成立", "cat": "事件", "desc": "11月1日成立，庞薰琹任第一副院长。", "alias": [], "sources": ["S02", "S22"], "group": 5}, {"id": "EVT06", "name": "1957年庞薰琹、郑可被打成右派", "cat": "事件", "desc": "二人分别被划右派，撤销职务。", "alias": [], "sources": ["S22", "S25"], "group": 0}, {"id": "EVT07", "name": "1979—1988年包豪斯译介潮", "cat": "事件", "desc": "1978年伊顿《色彩艺术》、1979年格罗皮乌斯《新建筑与包豪斯》、1984年《从包豪斯到现在》、1987年《论艺术的精神》、1988年《包豪斯——现代工业设计运动的摇篮》相继出版。", "alias": [], "sources": ["S14", "S15", "S16", "S17", "S18", "S24"], "group": 1}, {"id": "EVT08", "name": "1981年柴常珮文章发表", "cat": "事件", "desc": "《美术》1981年第8期刊发中国最早系统介绍包豪斯与现代设计教育的文章。", "alias": [], "sources": ["S10"], "group": 2}, {"id": "EVT09", "name": "1979年王无邪广州美院讲座", "cat": "事件", "desc": "介绍由包豪斯发起、后经日本发展形成的'三大构成'。", "alias": [], "sources": ["S24"], "group": 3}, {"id": "EVT10", "name": "1989年广州美术学院德国包豪斯巡回展", "cat": "事件", "desc": "据杭间记述，该展'全部只以平面图文来展示，并没有真正的包豪斯藏品或文献'。", "alias": [], "sources": ["S24"], "group": 4}, {"id": "EVT11", "name": "2009年清华美院'包豪斯道路'文献展", "cat": "事件", "desc": "展出近5万字文献。杭间称'以前是没有资料可寻的，都是很困难地一点点去找'。", "alias": [], "sources": ["S28"], "group": 5}, {"id": "EVT12", "name": "2010年汕头国际研讨会", "cat": "事件", "desc": "9月27—29日举行，同期举办'90年包豪斯道路'文献展。外方嘉宾含柏林包豪斯档案馆馆长Annemarie Jaeggi等。", "alias": [], "sources": ["S23", "S03"], "group": 0}, {"id": "EVT13", "name": "2010年杭州购藏7010件包豪斯藏品", "cat": "事件", "desc": "11月9日与德国收藏家Torsten Bröhan签约。2011年3月运抵中国美术学院。价款口径有'5500万欧元'与'约5亿元人民币'两说，宜并列引用。", "alias": [], "sources": ["S26", "S25"], "group": 1}, {"id": "EVT14", "name": "2018年中国国际设计博物馆开馆", "cat": "事件", "desc": "4月8日中国美术学院90周年校庆日开馆。", "alias": [], "sources": ["S25"], "group": 2}, {"id": "LOC01", "name": "德绍", "cat": "地点", "desc": "包豪斯校舍所在地，1929年庞薰琹参观于此。", "alias": ["Dessau"], "sources": ["S01", "S22"], "group": 3}, {"id": "LOC02", "name": "上海", "cat": "地点", "desc": "圣约翰大学所在地，1933年后鲍立克流亡于此，决澜社活动中心。", "alias": [], "sources": ["S20", "S22"], "group": 4}, {"id": "LOC03", "name": "杭州", "cat": "地点", "desc": "中国美术学院与中国国际设计博物馆所在地。", "alias": [], "sources": ["S25", "S26"], "group": 5}, {"id": "LOC04", "name": "香港", "cat": "地点", "desc": "改革开放后包豪斯影响进入大陆的中转站，王无邪在此建立源自美国的构成教学体系。", "alias": [], "sources": ["S02", "S12"], "group": 0}, {"id": "LOC05", "name": "台湾地区", "cat": "地点", "desc": "包豪斯影响经日本传入，颜水龙1937年方案明确参考包豪斯系统。", "alias": [], "sources": ["S27", "S12"], "group": 1}, {"id": "LOC06", "name": "文远楼", "cat": "地点", "desc": "同济大学建筑，1953—1954年建成，黄毓麟、哈雄文设计，俞载道结构。长期被称作'中国的包豪斯'，但学界已有明确质疑。", "alias": [], "sources": ["S11", "S28"], "group": 2}, {"id": "CON12", "name": "文远楼'包豪斯风格'争议", "cat": "概念/议题", "desc": "《建筑师》2007年第5期专文认为定论'有失偏颇'；杭间指出文远楼'更多是柯布西耶理念的产物'。", "alias": [], "sources": ["S11", "S28"], "group": 3}, {"id": "CON13", "name": "陈之佛介绍包豪斯说存疑", "cat": "概念/议题", "desc": "流行说法称陈之佛1929年在《东方杂志》介绍包豪斯，但核查原文提到的是'Breuhaus'（德国并无此校），应指建筑师Fritz August Breuhaus。", "alias": [], "sources": ["S22"], "group": 4}], "links": [{"source": "PER01", "target": "LOC01", "type": "师承/影响", "label": "参观校舍", "time": "1929", "note": "杭间称为'看到最早的国人参观包豪斯的记载'", "evidence": ["S01", "S22"], "id": "R001"}, {"source": "PER01", "target": "CON01", "type": "师承/影响", "label": "受思想影响", "time": "", "note": "赞赏包豪斯'艺术是可以改造社会的'思想，与蔡元培美育救国产生共鸣", "evidence": ["S12"], "id": "R002"}, {"source": "PER01", "target": "ORG10", "type": "组织/任职", "label": "创办", "time": "1932", "note": "与倪贻德等共同创办", "evidence": ["S22"], "id": "R003"}, {"source": "PER18", "target": "ORG10", "type": "组织/任职", "label": "共同创办", "time": "1932", "note": "", "evidence": ["S22"], "id": "R004"}, {"source": "PER01", "target": "ORG03", "type": "组织/任职", "label": "参与筹建并任第一副院长", "time": "1956", "note": "", "evidence": ["S02", "S22"], "id": "R005"}, {"source": "PER01", "target": "WORK01", "type": "著录/引证", "label": "自述经历", "time": "1979-1984", "note": "", "evidence": ["S01"], "id": "R006"}, {"source": "PER01", "target": "CON06", "type": "师承/影响", "label": "思想前结构", "time": "", "note": "蔡元培美育救国构成其接受包豪斯的前结构", "evidence": ["S12"], "id": "R009"}, {"source": "PER02", "target": "PER12", "type": "师承/影响", "label": "师从", "time": "1937", "note": "格罗皮乌斯第一位中国籍研究生，同门有贝聿铭", "evidence": ["S20", "S21"], "id": "R010"}, {"source": "PER02", "target": "CON09", "type": "师承/影响", "label": "接受全面建筑观", "time": "", "note": "", "evidence": ["S21"], "id": "R011"}, {"source": "PER02", "target": "CON07", "type": "批评/回应", "label": "批判布扎体系", "time": "", "note": "批判其固守传统规则、形式先入为主、对新技术缺乏认识", "evidence": ["S21"], "id": "R012"}, {"source": "PER02", "target": "ORG02", "type": "组织/任职", "label": "创办", "time": "1942", "note": "时年28岁，受杨宽麟邀请", "evidence": ["S20", "S21"], "id": "R014"}, {"source": "PER02", "target": "ORG04", "type": "组织/任职", "label": "任教并任负责人", "time": "1952", "note": "", "evidence": ["S21"], "id": "R015"}, {"source": "PER03", "target": "ORG01", "type": "师承/影响", "label": "曾为包豪斯学生", "time": "1920s", "note": "", "evidence": ["S20"], "id": "R016"}, {"source": "PER03", "target": "PER12", "type": "师承/影响", "label": "在格罗皮乌斯事务所工作", "time": "1920s", "note": "", "evidence": ["S20"], "id": "R017"}, {"source": "PER03", "target": "LOC02", "type": "时空关联", "label": "流亡", "time": "1933", "note": "经同学Rudolf Hamburger介绍到上海", "evidence": ["S20"], "id": "R018"}, {"source": "PER03", "target": "ORG02", "type": "组织/任职", "label": "任教", "time": "1940s", "note": "应黄作燊邀请教授室内设计，并主动要求开城市规划课", "evidence": ["S20", "S21"], "id": "R019"}, {"source": "PER05", "target": "PER02", "type": "师承/影响", "label": "师从", "time": "1940s", "note": "", "evidence": ["S21"], "id": "R021"}, {"source": "PER05", "target": "PER03", "type": "师承/影响", "label": "师从", "time": "1940s", "note": "", "evidence": ["S21"], "id": "R022"}, {"source": "PER04", "target": "ORG01", "type": "师承/影响", "label": "受包豪斯巴黎展影响", "time": "1933", "note": "该展由格罗皮乌斯策划，1933年4—7月在巴黎举行；是否亲临现场表述不一，宜写'受其影响'", "evidence": ["S24"], "id": "R025"}, {"source": "PER04", "target": "ORG03", "type": "组织/任职", "label": "转入任教", "time": "1956", "note": "", "evidence": ["S25"], "id": "R026"}, {"source": "PER04", "target": "WORK10", "type": "演变/转化", "label": "自费翻译并讲授", "time": "1950s末", "note": "在批判印象派、学习苏联的压力下坚持讲授包豪斯设计理论", "evidence": ["S25"], "id": "R027"}, {"source": "PER08", "target": "CON02", "type": "师承/影响", "label": "讲座引入构成教学", "time": "1979", "note": "", "evidence": ["S24"], "id": "R029"}, {"source": "PER08", "target": "CON02", "type": "演变/转化", "label": "教学体系源自美国", "time": "", "note": "香港教学体系源自美国，非源自德国或日本", "evidence": ["S02", "S12"], "id": "R030"}, {"source": "PER08", "target": "ORG05", "type": "组织/任职", "label": "到访讲座", "time": "1979", "note": "", "evidence": ["S24"], "id": "R031"}, {"source": "PER06", "target": "ORG05", "type": "组织/任职", "label": "任教", "time": "1980s", "note": "", "evidence": ["S13"], "id": "R032"}, {"source": "PER06", "target": "WORK09", "type": "著录/引证", "label": "著文", "time": "", "note": "", "evidence": ["S13"], "id": "R033"}, {"source": "PER06", "target": "CON10", "type": "批评/回应", "label": "反驳扬弃包豪斯论", "time": "2003后", "note": "认为国际主义是美国商业环境的产物，与包豪斯无直接关系", "evidence": ["S13"], "id": "R034"}, {"source": "PER07", "target": "CON02", "type": "师承/影响", "label": "引入三大构成", "time": "1980s", "note": "", "evidence": ["S24"], "id": "R035"}, {"source": "PER15", "target": "WORK06", "type": "著录/引证", "label": "著文", "time": "1981", "note": "据称中国最早系统介绍包豪斯与现代设计教育的文章", "evidence": ["S10", "S24"], "id": "R036"}, {"source": "PER09", "target": "CON03", "type": "提出/阐释", "label": "提出分析框架", "time": "2010", "note": "", "evidence": ["S12"], "id": "R037"}, {"source": "PER09", "target": "EVT11", "type": "组织/任职", "label": "组织文献展", "time": "2009", "note": "", "evidence": ["S28"], "id": "R038"}, {"source": "PER09", "target": "CON12", "type": "提出/阐释", "label": "提出质疑", "time": "", "note": "", "evidence": ["S28"], "id": "R039"}, {"source": "PER10", "target": "CON04", "type": "提出/阐释", "label": "提出核心概念", "time": "2023", "note": "", "evidence": ["S04"], "id": "R040"}, {"source": "PER10", "target": "CON05", "type": "提出/阐释", "label": "提出核心概念", "time": "2023", "note": "", "evidence": ["S04"], "id": "R041"}, {"source": "PER10", "target": "WORK03", "type": "著录/引证", "label": "著文", "time": "2023", "note": "", "evidence": ["S04"], "id": "R042"}, {"source": "PER13", "target": "ORG01", "type": "演变/转化", "label": "方案参考包豪斯", "time": "1937", "note": "创设美术工艺学校方案明确'参考德国 Bauhaus 的系统'", "evidence": ["S27"], "id": "R044"}, {"source": "PER14", "target": "CON13", "type": "批评/回应", "label": "介绍包豪斯说存疑", "time": "1929", "note": "原文提到Breuhaus而非Bauhaus；实为建筑师Fritz August Breuhaus", "evidence": ["S22"], "id": "R046"}, {"source": "PER16", "target": "WORK09", "type": "著录/引证", "label": "较早译介", "time": "1980s初", "note": "据杭间回忆", "evidence": ["S16", "S28"], "id": "R047"}, {"source": "ORG02", "target": "ORG04", "type": "演变/转化", "label": "并入", "time": "1952", "note": "", "evidence": ["S21"], "id": "R049"}, {"source": "ORG03", "target": "CON08", "type": "演变/转化", "label": "仿包豪斯请进手工艺人", "time": "1956", "note": "请的是泥人张张景祜、面人汤汤子博，与包豪斯双师制并非一回事", "evidence": ["S22"], "id": "R051"}, {"source": "ORG09", "target": "EVT12", "type": "组织/任职", "label": "共同主办研讨会", "time": "2010", "note": "", "evidence": ["S23"], "id": "R052"}, {"source": "ORG08", "target": "EVT12", "type": "组织/任职", "label": "共同主办研讨会", "time": "2010", "note": "", "evidence": ["S23"], "id": "R053"}, {"source": "ORG07", "target": "LOC03", "type": "组织/任职", "label": "成立于", "time": "2011-05-09", "note": "", "evidence": ["S26"], "id": "R054"}, {"source": "ORG06", "target": "LOC03", "type": "时空关联", "label": "开馆于", "time": "2018-04-08", "note": "", "evidence": ["S25"], "id": "R055"}, {"source": "ORG06", "target": "ORG01", "type": "著录/引证", "label": "馆藏包豪斯作品", "time": "", "note": "", "evidence": ["S25"], "id": "R056"}, {"source": "EVT13", "target": "ORG07", "type": "时空关联", "label": "藏品购入", "time": "2010-11-09", "note": "", "evidence": ["S26"], "id": "R057"}, {"source": "CON02", "target": "ORG01", "type": "演变/转化", "label": "经日本发展形成", "time": "", "note": "", "evidence": ["S24"], "id": "R059"}, {"source": "CON02", "target": "LOC04", "type": "演变/转化", "label": "经香港传入大陆", "time": "1979后", "note": "", "evidence": ["S02", "S12"], "id": "R060"}, {"source": "CON03", "target": "CON04", "type": "批评/回应", "label": "与匿名/版本说互补", "time": "", "note": "二者不冲突，但重点不同：一为接受机制，一为传播机制", "evidence": ["S04", "S12"], "id": "R062"}, {"source": "CON11", "target": "ORG01", "type": "批评/回应", "label": "与包豪斯象征地位对照", "time": "", "note": "从设计教育实际影响看，改革开放后中国院校更多模仿乌尔姆", "evidence": ["S28"], "id": "R063"}, {"source": "CON12", "target": "LOC06", "type": "批评/回应", "label": "质疑文远楼包豪斯风格定论", "time": "2007", "note": "", "evidence": ["S11", "S28"], "id": "R064"}, {"source": "EVT01", "target": "LOC01", "type": "时空关联", "label": "发生于", "time": "1929", "note": "", "evidence": ["S01"], "id": "R070"}, {"source": "EVT02", "target": "LOC02", "type": "时空关联", "label": "发生于", "time": "1933", "note": "", "evidence": ["S20"], "id": "R071"}, {"source": "EVT03", "target": "LOC02", "type": "时空关联", "label": "发生于", "time": "1942", "note": "", "evidence": ["S20"], "id": "R072"}, {"source": "EVT04", "target": "ORG02", "type": "演变/转化", "label": "导致独立建制取消", "time": "1952", "note": "", "evidence": ["S21"], "id": "R073"}, {"source": "EVT05", "target": "ORG03", "type": "时空关联", "label": "发生于", "time": "1956", "note": "", "evidence": ["S22"], "id": "R074"}, {"source": "EVT06", "target": "PER01", "type": "批评/回应", "label": "政治运动", "time": "1957", "note": "", "evidence": ["S22"], "id": "R075"}, {"source": "EVT06", "target": "PER04", "type": "批评/回应", "label": "政治运动", "time": "1957", "note": "", "evidence": ["S25"], "id": "R076"}, {"source": "EVT08", "target": "WORK06", "type": "著录/引证", "label": "发表于", "time": "1981", "note": "", "evidence": ["S10"], "id": "R077"}, {"source": "EVT09", "target": "CON02", "type": "师承/影响", "label": "触发三大构成传播", "time": "1979", "note": "", "evidence": ["S24"], "id": "R078"}, {"source": "EVT12", "target": "ORG08", "type": "时空关联", "label": "举办于", "time": "2010-09-27", "note": "", "evidence": ["S23"], "id": "R080"}, {"source": "WORK04", "target": "CON01", "type": "提出/阐释", "label": "阐释艺术与技术的新统一", "time": "2009", "note": "", "evidence": ["S05"], "id": "R083"}, {"source": "WORK05", "target": "ORG04", "type": "著录/引证", "label": "以两校课程为个案", "time": "2022", "note": "", "evidence": ["S06"], "id": "R084"}, {"source": "ORG01", "target": "CON01", "type": "提出/阐释", "label": "主导思想", "time": "", "note": "", "evidence": ["S05"], "id": "R085"}, {"source": "CON06", "target": "PER01", "type": "师承/影响", "label": "影响庞薰琹", "time": "", "note": "", "evidence": ["S12"], "id": "R086"}, {"source": "CON07", "target": "PER02", "type": "批评/回应", "label": "被黄作燊批判", "time": "1940s", "note": "", "evidence": ["S21"], "id": "R087"}, {"source": "CON10", "target": "PER06", "type": "批评/回应", "label": "被王受之反驳", "time": "2003后", "note": "", "evidence": ["S13"], "id": "R088"}, {"source": "PER02", "target": "PER05", "type": "师承/影响", "label": "影响李德华", "time": "1940s", "note": "", "evidence": ["S21"], "id": "R089"}, {"source": "PER03", "target": "PER05", "type": "师承/影响", "label": "影响李德华", "time": "1940s", "note": "", "evidence": ["S21"], "id": "R090"}, {"source": "LOC05", "target": "ORG01", "type": "师承/影响", "label": "包豪斯影响经日本传入", "time": "", "note": "与1949年后两岸隔绝有关", "evidence": ["S12"], "id": "R091"}, {"source": "WORK07", "target": "CON12", "type": "批评/回应", "label": "质疑文远楼定论", "time": "2007", "note": "", "evidence": ["S11"], "id": "R092"}, {"source": "WORK08", "target": "CON03", "type": "提出/阐释", "label": "提出误读与自觉误读", "time": "", "note": "", "evidence": ["S12"], "id": "R093"}], "stats": {"sources": 28, "entities": 71, "relations": 93, "entity_categories": {"人物": 18, "机构": 10, "作品/出版物": 10, "概念/议题": 13, "事件": 14, "地点": 6}, "relation_types": {"师承/影响": 19, "组织/任职": 17, "著录/引证": 17, "提出/阐释": 8, "批评/回应": 16, "时空关联": 8, "演变/转化": 8}, "verification": {"A": 11, "B": 14, "C": 3}, "connected_entities": 71}};
+const COLORS = {"人物":"#185FA5","机构":"#0F6E56","作品/出版物":"#BA7517","概念/议题":"#993556","事件":"#534AB7","地点":"#5F5E5A"};
+const RELCOL = {"师承/影响":"#185FA5","提出/阐释":"#993556","著录/引证":"#5F5E5A","演变/转化":"#0F6E56","批评/回应":"#A32D2D","组织/任职":"#BA7517","时空关联":"#888780"};
+const CATS = Object.keys(COLORS);
+const svg = document.getElementById('svg');
+const NS = "http://www.w3.org/2000/svg";
+let W=0,H=0, transform={x:0,y:0,k:1}, activeCats=new Set(CATS), selected=null, sim=null;
+let positions={}, velocities={}, alpha=1;
+
+function el(tag,attrs){const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e;}
+
+function buildLegend(){
+  const cl=document.getElementById('catLegend');
+  cl.innerHTML=CATS.map(c=>`<span><i class="dot" style="background:${COLORS[c]}"></i>${c}</span>`).join('');
+  const rl=document.getElementById('relLegend');
+  rl.innerHTML=Object.keys(RELCOL).map(c=>`<span><i class="dot" style="background:${RELCOL[c]}"></i>${c}</span>`).join('');
+  const cb=document.getElementById('catBtns');
+  cb.innerHTML=CATS.map(c=>`<button data-cat="${c}" class="active">${c}</button>`).join('');
+  cb.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const c=b.dataset.cat;
+    if(activeCats.has(c)){activeCats.delete(c);b.classList.remove('active')}else{activeCats.add(c);b.classList.add('active')}
+    applyFilter();
+  });
+}
+
+function initPositions(){
+  const n=DATA.nodes.length;
+  const cols=Math.ceil(Math.sqrt(n*1.6));
+  DATA.nodes.forEach((d,i)=>{
+    const a=i*2.399963; const r=40+Math.sqrt(i)*46;
+    positions[d.id]={x:W/2+Math.cos(a)*r, y:H/2+Math.sin(a)*r};
+    velocities[d.id]={x:0,y:0};
+  });
+}
+
+function visible(d){return activeCats.has(d.cat);}
+
+function forceTick(){
+  const n=DATA.nodes.length;
+  for(let i=0;i<n;i++){
+    for(let j=i+1;j<n;j++){
+      const a=DATA.nodes[i],b=DATA.nodes[j];
+      if(!visible(a)||!visible(b))continue;
+      let dx=positions[b.id].x-positions[a.id].x, dy=positions[b.id].y-positions[a.id].y;
+      let d2=dx*dx+dy*dy; if(d2<1){dx=Math.random();dy=Math.random();d2=1}
+      const d=Math.sqrt(d2); const rep=2600/d2*alpha;
+      const fx=dx/d*rep, fy=dy/d*rep;
+      velocities[a.id].x-=fx; velocities[a.id].y-=fy;
+      velocities[b.id].x+=fx; velocities[b.id].y+=fy;
+    }
+  }
+  DATA.links.forEach(l=>{
+    const a=DATA.nodes.find(x=>x.id===l.source), b=DATA.nodes.find(x=>x.id===l.target);
+    if(!a||!b||!visible(a)||!visible(b))return;
+    const dx=positions[b.id].x-positions[a.id].x, dy=positions[b.id].y-positions[a.id].y;
+    const d=Math.sqrt(dx*dx+dy*dy)||1; const att=(d-110)*0.006*alpha;
+    const fx=dx/d*att, fy=dy/d*att;
+    velocities[a.id].x+=fx; velocities[a.id].y+=fy;
+    velocities[b.id].x-=fx; velocities[b.id].y-=fy;
+  });
+  DATA.nodes.forEach(d=>{
+    if(!visible(d))return;
+    const p=positions[d.id],v=velocities[d.id];
+    v.x+=(W/2-p.x)*0.0009*alpha; v.y+=(H/2-p.y)*0.0009*alpha;
+    v.x*=0.86; v.y*=0.86;
+    p.x+=Math.max(-14,Math.min(14,v.x)); p.y+=Math.max(-14,Math.min(14,v.y));
+    p.x=Math.max(30,Math.min(W-30,p.x)); p.y=Math.max(30,Math.min(H-30,p.y));
+  });
+  alpha*=0.994; if(alpha<0.02)alpha=0.02;
+}
+
+function render(){
+  W=svg.clientWidth;H=svg.clientHeight;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML='';
+  const defs=el('defs');
+  const marker=el('marker',{id:'ar',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto-start-reverse'});
+  marker.appendChild(el('path',{d:'M0 0 L10 5 L0 10 z',fill:'#9ca3af'}));
+  defs.appendChild(marker);svg.appendChild(defs);
+  const g=el('g',{id:'viewport',transform:`translate(${transform.x},${transform.y}) scale(${transform.k})`});
+  svg.appendChild(g);
+  const gl=el('g'),gn=el('g'),gt=el('g');
+  g.appendChild(gl);g.appendChild(gn);g.appendChild(gt);
+  DATA.links.forEach(l=>{
+    const a=DATA.nodes.find(x=>x.id===l.source),b=DATA.nodes.find(x=>x.id===l.target);
+    if(!a||!b||!visible(a)||!visible(b))return;
+    const p1=positions[a.id],p2=positions[b.id];
+    const line=el('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,stroke:RELCOL[l.type]||'#888',"stroke-width": (l.id===selected?2.6:1.1),'class':'link','marker-end':'url(#ar)'});
+    line.dataset.link=l.id; gl.appendChild(line);
+  });
+  DATA.nodes.forEach(d=>{
+    if(!visible(d))return;
+    const p=positions[d.id]; const grp=el('g',{class:'node'});
+    const r=d.cat==='人物'?9:d.cat==='概念/议题'?8:7;
+    const c=el('circle',{cx:p.x,cy:p.y,r:r,fill:COLORS[d.cat],stroke:selected===d.id?'#111':'#fff',"stroke-width":selected===d.id?2.6:1.4});
+    grp.appendChild(c);
+    const t=el('text',{x:p.x,y:p.y-r-5,'text-anchor':'middle',"font-size":d.cat==='人物'?12:10.5,fill:'#333'});
+    t.textContent=d.name;grp.appendChild(t);
+    grp.onclick=(ev)=>{ev.stopPropagation();selected=d.id;showInfo(d);render()};
+    gn.appendChild(grp);
+  });
+}
+
+function showInfo(d){
+  const related=DATA.links.filter(l=>l.source===d.id||l.target===d.id);
+  const emap={};DATA.nodes.forEach(n=>emap[n.id]=n.name);
+  const rows=related.map(l=>{
+    const other=l.source===d.id?l.target:l.source;
+    const arrow=l.source===d.id?'→':'←';
+    return `<div class="row"><b style="color:${RELCOL[l.type]}">${l.type}</b> ${arrow} ${emap[other]||other}<br><span style="color:#666">${l.label} ${l.time?'· '+l.time:''}</span><br><span style="color:#999;font-size:11px">证据：${l.evidence.join(', ')}</span></div>`;
+  }).join('');
+  document.getElementById('info').innerHTML=`<div class="name">${d.name}</div><span class="tag">${d.cat}</span><div style="color:#555">${d.desc}</div><h3>关联知识元（${related.length}）</h3>${rows}`;
+}
+
+function applyFilter(){render()}
+
+function loop(){
+  if(alpha>0.021){forceTick();render()}
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('reset').onclick=()=>{transform={x:0,y:0,k:1};alpha=1;initPositions();render()};
+document.getElementById('search').oninput=(e)=>{
+  const q=e.target.value.trim();
+  if(!q){selected=null;document.getElementById('info').innerHTML='点击任一节点查看著录信息、关联的知识元与证据来源。';render();return}
+  const d=DATA.nodes.find(n=>n.name.includes(q)||n.alias.some(a=>a.includes(q)));
+  if(d){if(!activeCats.has(d.cat)){activeCats.add(d.cat);document.querySelector(`[data-cat="${d.cat}"]`).classList.add('active')}selected=d.id;alpha=0.6;showInfo(d);render()}
+};
+let drag=null;
+svg.addEventListener('mousedown',e=>{drag={x:e.clientX,y:e.clientY,tx:transform.x,ty:transform.y}});
+window.addEventListener('mousemove',e=>{if(drag){transform.x=drag.tx+(e.clientX-drag.x);transform.y=drag.ty+(e.clientY-drag.y);render()}});
+window.addEventListener('mouseup',()=>drag=null);
+svg.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY>0?0.92:1.08;transform.k=Math.max(0.3,Math.min(3,transform.k*f));render()},{passive:false});
+
+buildLegend();initPositions();render();loop();
+window.__kbReady=true;
+window.__kbFocus=(cat)=>{CATS.forEach(c=>{if(c===cat)activeCats.add(c);else activeCats.delete(c);document.querySelector(`[data-cat="${c}"]`).classList.toggle('active',c===cat)});alpha=0.9;render()};
+</script>
+</body>
+</html>
