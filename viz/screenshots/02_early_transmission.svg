@@ -9,7 +9,7 @@
 <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#993556"/></marker>
 <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a32d2d"/></marker>
 <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ba7517"/></marker>
-<line x1="988.0" y1="928.2" x2="553.0" y2="665.6" stroke="#185fa5" stroke-width="2" marker-end="url(#a1)"/>
+<line x1="988.0" y1="928.2" x2="553.0" y2="665.6" stroke="#a32d2d" stroke-width="2" marker-end="url(#a4)"/>
 <line x1="984.3" y1="942.4" x2="512.3" y2="956.4" stroke="#185fa5" stroke-width="2" marker-end="url(#a1)"/>
 <line x1="1035.4" y1="948.3" x2="1619.6" y2="1103.2" stroke="#ba7517" stroke-width="2" marker-end="url(#a5)"/>
 <line x1="2004.6" y1="794.5" x2="1660.9" y2="1093.6" stroke="#ba7517" stroke-width="2" marker-end="url(#a5)"/>
@@ -31,7 +31,7 @@
 <line x1="897.7" y1="1424.6" x2="786.8" y2="906.3" stroke="#0f6e56" stroke-width="2" marker-end="url(#a0)"/>
 <line x1="1268.6" y1="338.6" x2="1492.9" y2="248.9" stroke="#0f6e56" stroke-width="2" marker-end="url(#a0)"/>
 <line x1="1008.6" y1="593.5" x2="1007.5" y2="264.0" stroke="#0f6e56" stroke-width="2" marker-end="url(#a0)"/>
-<line x1="160.8" y1="682.0" x2="508.5" y2="655.0" stroke="#888780" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="160.8" y1="682.0" x2="508.5" y2="655.0" stroke="#a32d2d" stroke-width="2" marker-end="url(#a4)"/>
 <line x1="2305.4" y1="1056.8" x2="2027.8" y2="1150.4" stroke="#888780" stroke-width="2" marker-end="url(#a2)"/>
 <line x1="2045.2" y1="1424.3" x2="2008.6" y2="1181.8" stroke="#888780" stroke-width="2" marker-end="url(#a2)"/>
 <line x1="810.5" y1="246.0" x2="1221.1" y2="342.7" stroke="#0f6e56" stroke-width="2" marker-end="url(#a0)"/>
@@ -102,8 +102,8 @@
 <rect x="1692.6" y="893.7" width="136.0" height="34" rx="6" fill="#fff"/>
 <text x="1760.6" y="918.7" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">全面建筑观</text>
 <circle cx="134.9" cy="684.0" r="16.3" fill="#534ab7" stroke="#fff" stroke-width="3"/>
-<rect x="-77.1" y="706.3" width="424.0" height="34" rx="6" fill="#fff"/>
-<text x="134.9" y="731.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">1929年庞薰琹参观德绍包豪斯校舍</text>
+<rect x="18.9" y="706.3" width="232.0" height="34" rx="6" fill="#fff"/>
+<text x="134.9" y="731.3" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">德绍访问说（待考）</text>
 <circle cx="2330.0" cy="1048.5" r="16.3" fill="#534ab7" stroke="#fff" stroke-width="3"/>
 <rect x="2178.0" y="1070.8" width="304.0" height="34" rx="6" fill="#fff"/>
 <text x="2330.0" y="1095.8" font-size="24" font-weight="bold" text-anchor="middle" fill="#232629">1933年鲍立克流亡上海</text>
